@@ -19,5 +19,5 @@ const HTTP_STATUS = {
 };
 
 const SERVER_PORT = 3000;
-const HOST = '127.0.0.1';
-module.exports = { ROUTE, HTTP_STATUS, SERVER_PORT, HOST };
+const SERVER_HOST = '127.0.0.1';
+module.exports = { ROUTE, HTTP_STATUS, SERVER_PORT, SERVER_HOST };
