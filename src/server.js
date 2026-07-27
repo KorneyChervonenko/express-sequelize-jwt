@@ -1,9 +1,9 @@
-'use strict';
 console.clear();
 console.log('script starts...');
 
-const express = require('express');
-const { SERVER_PORT, SERVER_HOST } = require('./constants');
+import express from 'express';
+
+import { SERVER_HOST, SERVER_PORT } from './constants.js';
 
 const app = express();
 app.use(express.json());

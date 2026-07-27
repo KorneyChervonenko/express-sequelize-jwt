@@ -11,7 +11,7 @@
 	"keywords": [],
 	"author": "Kornii Chervonenko",
 	"license": "ISC",
-	"type": "commonjs",
+	"type": "module",
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.5",
 		"globals": "^17.7.0",
