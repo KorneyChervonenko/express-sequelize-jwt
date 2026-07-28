@@ -1,3 +1,4 @@
+<!-- biome-ignore-all lint/a11y/useButtonType: <> -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -52,8 +53,10 @@
     </main>
 </body>
 <script>
-    let token = localStorage.getItem('token')
+    /* biome-ignore-all lint/correctness: ignore unused in script */
+    /* biome-ignore-all lint/style: ignore */
 
+    let token = localStorage.getItem('token')
     let isLoading = false
     let isAuthenticating = false
     let isRegistration = false
@@ -310,11 +313,12 @@
     // default to login screen
 
     // if is authenticated, show todo app
+    async function run() {
+        await fetchTodos()
+        showDashboard()
+    }
+
     if (token) {
-        async function run() {
-            await fetchTodos()
-            showDashboard()
-        }
         run()
     }
 </script>

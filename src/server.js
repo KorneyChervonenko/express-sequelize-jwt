@@ -1,12 +1,19 @@
 console.clear();
 console.log('script starts...');
 
+import path, { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
 
-import { SERVER_HOST, SERVER_PORT } from './constants.js';
+import { ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
 
 const app = express();
 app.use(express.json());
+
+app.get(ROUTE.ROOT, (req, res) => {
+	return res.sendFile();
+});
+
 const PORT = process.env.SERVER_PORT ?? SERVER_PORT;
 const HOST = process.env.SERVER_HOST ?? SERVER_HOST;
 
