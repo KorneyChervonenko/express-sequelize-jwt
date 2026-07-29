@@ -6,17 +6,17 @@ import path from 'node:path';
 import url from 'node:url';
 import express from 'express';
 
-import { ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
+import { PUBLIC_DIR_NAME, ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
 
 const app = express();
 app.use(express.json());
 
 const __fileName = url.fileURLToPath(import.meta.url);
 const __dirName = path.dirname(__fileName);
-const __pathToStatic = path.join(__dirName, '../public');
-app.use(express.static(__pathToStatic));
+const __pathToPublic = path.resolve(__dirName, '..', PUBLIC_DIR_NAME);
+app.use(express.static(__pathToPublic));
 
-const indexHTMLPath = path.resolve(__dirName, '..', 'public', 'index.html');
+const indexHTMLPath = path.join(__pathToPublic, 'index.html');
 
 app.get(ROUTE.ROOT, (_req, res) => {
 	return res.sendFile(indexHTMLPath);
