@@ -1,6 +1,11 @@
 // src\constants.js
 const ROUTE = {
 	ROOT: '/',
+	REGISTER: '/register',
+	LOGIN: '/login',
+	ID: '/:id',
+	AUTH: '/auth',
+	TODOS: '/todos',
 };
 
 const HTTP_STATUS = {
