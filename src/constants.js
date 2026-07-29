@@ -1,7 +1,6 @@
+// src\constants.js
 const ROUTE = {
 	ROOT: '/',
-	DASHBOARD: '/dashboard',
-	DATA: '/api/data',
 };
 
 const HTTP_STATUS = {

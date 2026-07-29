@@ -1,8 +1,9 @@
+// src\server.js
 console.clear();
 console.log('script starts...');
 
-import path, { dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import url from 'node:url';
 import express from 'express';
 
 import { ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
@@ -10,8 +11,15 @@ import { ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
 const app = express();
 app.use(express.json());
 
-app.get(ROUTE.ROOT, (req, res) => {
-	return res.sendFile();
+const __fileName = url.fileURLToPath(import.meta.url);
+const __dirName = path.dirname(__fileName);
+const __pathToStatic = path.join(__dirName, '../public');
+app.use(express.static(__pathToStatic));
+
+const indexHTMLPath = path.resolve(__dirName, '..', 'public', 'index.html');
+
+app.get(ROUTE.ROOT, (_req, res) => {
+	return res.sendFile(indexHTMLPath);
 });
 
 const PORT = process.env.SERVER_PORT ?? SERVER_PORT;
