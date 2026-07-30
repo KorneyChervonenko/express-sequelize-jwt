@@ -14,10 +14,8 @@ async function register(req, res) {
 		newUser.password = hashedPassword;
 		await newUser.save({ validate: false });
 
-		const privateKey = process.env.JWT_SECRET;
-		const token = jwt.sign({ id: newUser.id, username }, privateKey, {
-			expiresIn: '24h',
-		});
+		const token = generateToken({ id: newUser.id, username });
+
 		return res.status(HTTP_STATUS.CREATED).json({
 			token,
 			user: newUser,
@@ -42,8 +40,13 @@ async function register(req, res) {
 async function login(req, res) {
 	try {
 		const { username, password } = req.body;
-		const candidate = User.build({ username, password });
-		await candidate.validate();
+
+		if (!username || !password) {
+			return res.status(HTTP_STATUS.BAD_REQUEST).json({
+				status: MESSAGE.fail,
+				message: MESSAGE.invalidCredentials,
+			});
+		}
 
 		const user = await User.findOne({ where: { username } });
 		if (!user) return res.status(HTTP_STATUS.NOT_FOUND).send({ message: MESSAGE.userNotFound });
@@ -53,10 +56,8 @@ async function login(req, res) {
 			return res.status(HTTP_STATUS.UNAUTHORIZED).send(MESSAGE.invalidCredentials);
 		}
 
-		const privateKey = process.env.JWT_SECRET;
-		const token = jwt.sign({ id: newUser.id, username }, privateKey, {
-			expiresIn: '24h',
-		});
+		const token = generateToken({ id: newUser.id, username });
+
 		return res.status(HTTP_STATUS.CREATED).json({
 			token,
 			user: newUser,
@@ -71,6 +72,11 @@ async function login(req, res) {
 			});
 		}
 	}
+}
+
+export function generateToken(payload) {
+	const privateKey = process.env.JWT_SECRET;
+	return jwt.sign(payload, privateKey, { expiresIn: '24h' });
 }
 
 export { login, register };
