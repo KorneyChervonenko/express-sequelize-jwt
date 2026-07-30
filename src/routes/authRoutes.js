@@ -2,11 +2,13 @@
 
 import express from 'express';
 import { ROUTE } from '../constants';
-import { mockResponse200 } from '../controllers/mockController';
+import { login, register } from '../controllers/authController';
+
+// import { mockResponse200 } from '../controllers/mockController';
 
 const router = express.Router();
 
-router.post(ROUTE.REGISTER, mockResponse200);
-router.post(ROUTE.LOGIN, mockResponse200);
+router.post(ROUTE.REGISTER, register);
+router.post(ROUTE.LOGIN, login);
 
 export default router;

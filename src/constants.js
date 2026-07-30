@@ -13,6 +13,7 @@ const MESSAGE = {
 	success: 'success',
 	invalidCredentials: 'invalid credentials',
 	internalServerError: 'Internal server error',
+	userNotFound: 'User not found',
 };
 
 const HTTP_STATUS = {
