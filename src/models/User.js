@@ -13,4 +13,10 @@ const User = sequelize.define('User', {
 	},
 });
 
+User.prototype.toJSON = function () {
+	const values = { ...this.get() };
+	delete values.password;
+	return values;
+};
+
 export default User;

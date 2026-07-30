@@ -8,6 +8,13 @@ const ROUTE = {
 	TODOS: '/todos',
 };
 
+const MESSAGE = {
+	fail: 'fail',
+	success: 'success',
+	invalidCredentials: 'invalid credentials',
+	internalServerError: 'Internal server error',
+};
+
 const HTTP_STATUS = {
 	OK: 200,
 	CREATED: 201,
@@ -26,4 +33,4 @@ const SERVER_PORT = 3000;
 const SERVER_HOST = '127.0.0.1';
 const PUBLIC_DIR_NAME = 'public';
 
-export { HTTP_STATUS, PUBLIC_DIR_NAME, ROUTE, SERVER_HOST, SERVER_PORT };
+export { HTTP_STATUS, MESSAGE, PUBLIC_DIR_NAME, ROUTE, SERVER_HOST, SERVER_PORT };

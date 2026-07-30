@@ -2,6 +2,40 @@
 // import express from 'express';
 // import jwt from 'jsonwebtoken';
 
-async function register(req, res) {}
+import { MESSAGE } from '../constants';
+import User from '../models/User';
+
+async function register(req, res) {
+	try {
+		const { username, password } = req.body;
+		const newUser = User.build({ username, password });
+		await newUser.validate();
+		const hashedPassword = await bcrypt.hash(password, 10);
+		newUser.password = hashedPassword;
+		await newUser.save({ validate: false });
+		const privateKey = process.env.JWT_SECRET;
+		const token = jwt.sign({ id: newUser.id, username }, privateKey, {
+			expiresIn: '24h',
+		});
+		return res.status(HTTP_STATUS.CREATED).json({
+			token,
+			user: newUser,
+			// password removed on model level
+		});
+	} catch (error) {
+		if (error.name === 'SequelizeValidationError') {
+			const errorMessage = error.errors[0].message;
+			return res.status(HTTP_STATUS.BAD_REQUEST).json({
+				status: MESSAGE.invalidCredentials,
+				message: errorMessage,
+			});
+		}
+		console.error(MESSAGE.internalServerError, error);
+		return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
+			status: MESSAGE.fail,
+			message: MESSAGE.internalServerError,
+		});
+	}
+}
 
 export { register };
