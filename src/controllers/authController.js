@@ -8,11 +8,20 @@ import User from '../models/User';
 async function register(req, res) {
 	try {
 		const { username, password } = req.body;
-		const newUser = User.build({ username, password });
-		await newUser.validate();
+		const existingUser = await User.findOne({ where: { username } });
+		if (existingUser) {
+			return res.status(HTTP_STATUS.CONFLICT).json({
+				status: MESSAGE.fail,
+				message: `username "${username}" is already taken `,
+			});
+		}
+
 		const hashedPassword = await bcrypt.hash(password, 10);
-		newUser.password = hashedPassword;
-		await newUser.save({ validate: false });
+
+		const newUser = await User.create({
+			username,
+			password: hashedPassword,
+		});
 
 		const token = generateToken({ id: newUser.id, username });
 
@@ -41,19 +50,12 @@ async function login(req, res) {
 	try {
 		const { username, password } = req.body;
 
-		if (!username || !password) {
-			return res.status(HTTP_STATUS.BAD_REQUEST).json({
-				status: MESSAGE.fail,
-				message: MESSAGE.invalidCredentials,
-			});
-		}
-
 		const user = await User.findOne({ where: { username } });
-		if (!user) return res.status(HTTP_STATUS.NOT_FOUND).send({ message: MESSAGE.userNotFound });
+		if (!user) return res.status(HTTP_STATUS.NOT_FOUND).json({ message: MESSAGE.userNotFound });
 
 		const isPasswordMatch = await bcrypt.compare(password, user.password);
 		if (!isPasswordMatch) {
-			return res.status(HTTP_STATUS.UNAUTHORIZED).send(MESSAGE.invalidCredentials);
+			return res.status(HTTP_STATUS.UNAUTHORIZED).json({ message: MESSAGE.invalidCredentials });
 		}
 
 		const token = generateToken({ id: newUser.id, username });

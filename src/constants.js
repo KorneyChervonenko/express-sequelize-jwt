@@ -15,6 +15,7 @@ const MESSAGE = {
 	invalidCredentials: 'invalid credentials',
 	internalServerError: 'Internal server error',
 	userNotFound: 'User not found',
+	usernameAlreadyTaken: 'Username is already taken',
 };
 
 const HTTP_STATUS = {
