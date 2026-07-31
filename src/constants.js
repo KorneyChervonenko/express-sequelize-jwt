@@ -11,6 +11,7 @@ const ROUTE = {
 const MESSAGE = {
 	fail: 'fail',
 	success: 'success',
+	invalidInput: 'invalid input',
 	invalidCredentials: 'invalid credentials',
 	internalServerError: 'Internal server error',
 	userNotFound: 'User not found',
