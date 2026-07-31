@@ -3,10 +3,8 @@
 import express from 'express';
 import { ROUTE } from '../constants';
 import { login, register } from '../controllers/authController';
-import { validate } from '../middleware/validateUser';
+import { validate } from '../middleware/validateMiddleware';
 import { loginSchema, registerSchema } from '../schemas/userSchema';
-
-// import { mockResponse200 } from '../controllers/mockController';
 
 const router = express.Router();
 

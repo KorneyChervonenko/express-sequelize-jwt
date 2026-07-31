@@ -8,7 +8,7 @@ const loginSchema = z.object({
 	password,
 });
 
-export const registerSchema = z.object({
+const registerSchema = z.object({
 	username: username.max(20, 'Username must be at most 20 characters'),
 	password: password.min(6, 'Password must be at least 6 characters'),
 });

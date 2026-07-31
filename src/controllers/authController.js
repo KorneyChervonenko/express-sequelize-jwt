@@ -1,6 +1,5 @@
-// import bcrypt from 'bcryptjs';
-// import express from 'express';
-// import jwt from 'jsonwebtoken';
+import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
 
 import { HTTP_STATUS, MESSAGE } from '../constants';
 import User from '../models/User';
@@ -31,18 +30,7 @@ async function register(req, res) {
 			// password removed on model level
 		});
 	} catch (error) {
-		if (error.name === 'SequelizeValidationError') {
-			const errorMessage = error.errors[0].message;
-			return res.status(HTTP_STATUS.BAD_REQUEST).json({
-				status: MESSAGE.invalidCredentials,
-				message: errorMessage,
-			});
-		}
-		console.error(MESSAGE.internalServerError, error);
-		return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
-			status: MESSAGE.fail,
-			message: MESSAGE.internalServerError,
-		});
+		errorHandler(error, res);
 	}
 }
 
@@ -58,27 +46,36 @@ async function login(req, res) {
 			return res.status(HTTP_STATUS.UNAUTHORIZED).json({ message: MESSAGE.invalidCredentials });
 		}
 
-		const token = generateToken({ id: newUser.id, username });
+		const token = generateToken({ id: user.id, username });
 
 		return res.status(HTTP_STATUS.CREATED).json({
 			token,
-			user: newUser,
+			user,
 			// password removed on model level
 		});
 	} catch (error) {
-		if (error.name === 'SequelizeValidationError') {
-			const errorMessage = error.errors[0].message;
-			return res.status(HTTP_STATUS.BAD_REQUEST).json({
-				status: MESSAGE.invalidCredentials,
-				message: errorMessage,
-			});
-		}
+		errorHandler(error, res);
 	}
 }
 
-export function generateToken(payload) {
+function generateToken(payload) {
 	const privateKey = process.env.JWT_SECRET;
 	return jwt.sign(payload, privateKey, { expiresIn: '24h' });
+}
+
+function errorHandler(error, res) {
+	if (error.name === 'SequelizeValidationError') {
+		const errorMessage = error.errors[0].message;
+		return res.status(HTTP_STATUS.BAD_REQUEST).json({
+			status: MESSAGE.invalidCredentials,
+			message: errorMessage,
+		});
+	}
+	console.error(MESSAGE.internalServerError, error);
+	return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
+		status: MESSAGE.fail,
+		message: MESSAGE.internalServerError,
+	});
 }
 
 export { login, register };
