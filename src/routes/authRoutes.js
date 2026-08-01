@@ -3,12 +3,15 @@
 import express from 'express';
 import { ROUTE } from '../constants';
 import { login, register } from '../controllers/authController';
-import { validate } from '../middleware/validateBodyMiddleware';
+import { validate } from '../middleware/validateMiddleware';
 import { loginSchema, registerSchema } from '../schemas/userSchema';
 
 const router = express.Router();
 
-router.post(ROUTE.REGISTER, validate(registerSchema), register);
-router.post(ROUTE.LOGIN, validate(loginSchema), login);
+const validateBodyRegister = validate({ schema: registerSchema });
+const validateBodyLogin = validate({ schema: loginSchema });
+
+router.post(ROUTE.REGISTER, validateBodyRegister, register);
+router.post(ROUTE.LOGIN, validateBodyLogin, login);
 
 export default router;

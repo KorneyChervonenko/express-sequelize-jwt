@@ -1,10 +1,10 @@
-// src\middleware\validateBodyMiddleware.js
+// src\middleware\validateMiddleware.js
 
 import { HTTP_STATUS, MESSAGE } from '../constants';
 
-function validate(schema) {
+function validate({ schema, source = 'body' }) {
 	return (req, res, next) => {
-		const result = schema.safeParse(req.body);
+		const result = schema.safeParse(req[source]);
 		if (!result.success) {
 			const firstError = result.error.errors[0]?.message || MESSAGE.invalidInput;
 			console.error(firstError);
@@ -13,7 +13,7 @@ function validate(schema) {
 				message: firstError,
 			});
 		}
-		req.body = result.data;
+		req[source] = result.data;
 		next();
 	};
 }
