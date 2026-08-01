@@ -18,6 +18,7 @@ const MESSAGE = {
 	invalidRequest: 'invalid request',
 	userNotFound: 'User not found',
 	usernameAlreadyTaken: 'Username is already taken',
+	todoNotFound: 'todo not found',
 };
 
 const HTTP_STATUS = {
