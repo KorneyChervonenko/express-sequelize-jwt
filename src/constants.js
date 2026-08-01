@@ -13,7 +13,9 @@ const MESSAGE = {
 	success: 'success',
 	invalidInput: 'invalid input',
 	invalidCredentials: 'invalid credentials',
+	invalidToken: 'invalid token',
 	internalServerError: 'Internal server error',
+	invalidRequest: 'invalid request',
 	userNotFound: 'User not found',
 	usernameAlreadyTaken: 'Username is already taken',
 };

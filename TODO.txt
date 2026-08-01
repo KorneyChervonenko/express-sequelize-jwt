@@ -1,0 +1,2 @@
+1. authMiddleware should passthrough authorized user 
+2. todo может удалять только user

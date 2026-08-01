@@ -9,7 +9,7 @@ function validate(schema) {
 			const firstError = result.error.errors[0]?.message || MESSAGE.invalidInput;
 			console.error(firstError);
 			return res.status(HTTP_STATUS.BAD_REQUEST).json({
-				status: MESSAGE.invalidCredentials,
+				status: MESSAGE.invalidRequest,
 				message: firstError,
 			});
 		}

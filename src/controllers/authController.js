@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import { HTTP_STATUS, MESSAGE } from '../constants';
 import User from '../models/User';
 
-async function register(req, res) {
+async function register(req, res, next) {
 	try {
 		const { username, password } = req.body;
 		const existingUser = await User.findOne({ where: { username } });
@@ -30,11 +30,11 @@ async function register(req, res) {
 			// password removed on model level
 		});
 	} catch (error) {
-		errorHandler(error, res);
+		return next(error);
 	}
 }
 
-async function login(req, res) {
+async function login(req, res, next) {
 	try {
 		const { username, password } = req.body;
 
@@ -54,7 +54,7 @@ async function login(req, res) {
 			// password removed on model level
 		});
 	} catch (error) {
-		errorHandler(error, res);
+		return next(error);
 	}
 }
 
@@ -63,19 +63,19 @@ function generateToken(payload) {
 	return jwt.sign(payload, privateKey, { expiresIn: '24h' });
 }
 
-function errorHandler(error, res) {
-	if (error.name === 'SequelizeValidationError') {
-		const errorMessage = error.errors[0].message;
-		return res.status(HTTP_STATUS.BAD_REQUEST).json({
-			status: MESSAGE.invalidCredentials,
-			message: errorMessage,
-		});
-	}
-	console.error(MESSAGE.internalServerError, error);
-	return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
-		status: MESSAGE.fail,
-		message: MESSAGE.internalServerError,
-	});
-}
+// function errorHandler(error, res) {
+// 	if (error.name === 'SequelizeValidationError') {
+// 		const errorMessage = error.errors[0].message;
+// 		return res.status(HTTP_STATUS.BAD_REQUEST).json({
+// 			status: MESSAGE.invalidRequest,
+// 			message: errorMessage,
+// 		});
+// 	}
+// 	console.error(MESSAGE.internalServerError, error);
+// 	return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
+// 		status: MESSAGE.fail,
+// 		message: MESSAGE.internalServerError,
+// 	});
+// }
 
 export { login, register };

@@ -2,12 +2,22 @@
 
 import express from 'express';
 import { ROUTE } from '../constants';
+import {
+	createTodo,
+	deleteTodo,
+	getAllTodo,
+	patchTodo,
+	updateTodo,
+} from '../controllers/todoController';
+import { validate } from '../middleware/validateBodyMiddleware';
+import { createTodoSchema, patchTodoSchema, updateTodoSchema } from '../schemas/todoSchema';
 
 const router = express.Router();
 
-router.get(ROUTE.ROOT, mockResponse200);
-router.post(ROUTE.ROOT, mockResponse200);
-router.put(ROUTE.ID, mockResponse200);
-router.delete(ROUTE.ID, mockResponse200);
+router.get(ROUTE.ROOT, getAllTodo);
+router.post(ROUTE.ROOT, validate(createTodoSchema), createTodo);
+router.put(ROUTE.ID, validate(updateTodoSchema), updateTodo);
+router.patch(ROUTE.ID, validate(patchTodoSchema), patchTodo);
+router.delete(ROUTE.ID, deleteTodo);
 
 export default router;

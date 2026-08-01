@@ -3,7 +3,7 @@
 import express from 'express';
 import { ROUTE } from '../constants';
 import { login, register } from '../controllers/authController';
-import { validate } from '../middleware/validateMiddleware';
+import { validate } from '../middleware/validateBodyMiddleware';
 import { loginSchema, registerSchema } from '../schemas/userSchema';
 
 const router = express.Router();

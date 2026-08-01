@@ -7,7 +7,7 @@ import url from 'node:url';
 import express from 'express';
 import { PUBLIC_DIR_NAME, ROUTE, SERVER_HOST, SERVER_PORT } from './constants.js';
 import sequelize from './db.js';
-import authMiddleware from './middleware/authMiddleware.js';
+import verifyToken from './middleware/authMiddleware.js';
 import authRoutes from './routes/authRoutes.js';
 import todoRoutes from './routes/todoRoutes.js';
 
@@ -36,7 +36,8 @@ app.get(ROUTE.ROOT, (_req, res) => {
 });
 
 app.use(ROUTE.AUTH, authRoutes);
-app.use(ROUTE.TODOS, authMiddleware, todoRoutes);
+app.use(ROUTE.TODOS, verifyToken, todoRoutes);
+app.use(errorHandler);
 
 const PORT = process.env.SERVER_PORT ?? SERVER_PORT;
 const HOST = process.env.SERVER_HOST ?? SERVER_HOST;
