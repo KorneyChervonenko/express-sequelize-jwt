@@ -1,8 +1,8 @@
 // src\middleware\authMiddleware.js
 
+import jwt from 'jsonwebtoken';
 import { HTTP_STATUS, MESSAGE } from '../constants';
-
-// import jwt from 'jsonwebtoken';
+import User from '../models/User';
 
 async function verifyToken(req, res, next) {
 	const authHeader = req.headers?.authorization;
@@ -25,4 +25,4 @@ async function verifyToken(req, res, next) {
 	}
 }
 
-export default verifyToken;
+export { verifyToken };

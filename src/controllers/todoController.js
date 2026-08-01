@@ -1,6 +1,6 @@
 // src\controllers\todoController.js
 
-import { HTTP_STATUS } from '../constants';
+import { HTTP_STATUS, MESSAGE } from '../constants';
 import Todo from '../models/Todo';
 
 async function getAllTodo(req, res, next) {
@@ -16,7 +16,7 @@ async function createTodo(req, res, next) {
 	try {
 		const { task } = req.body;
 		const todo = await Todo.create({ userId: req.userId, task });
-		return res.status(HTTP_STATUS.CREATED).res.json(todo);
+		return res.status(HTTP_STATUS.CREATED).json(todo);
 	} catch (error) {
 		return next(error);
 	}
@@ -43,7 +43,7 @@ async function deleteTodo(req, res, next) {
 	try {
 		const { id } = req.params; // how to validate id and should i do it ?!
 		await Todo.destroy({ where: { id, userId: req.userId } });
-		return res.status(HTTP_STATUS.NO_CONTENT).res.json({ message: 'Todo deleted' });
+		return res.sendStatus(HTTP_STATUS.NO_CONTENT);
 	} catch (error) {
 		return next(error);
 	}

@@ -50,7 +50,7 @@ async function login(req, res, next) {
 
 		const token = generateToken({ id: user.id, username });
 
-		return res.status(HTTP_STATUS.CREATED).json({
+		return res.status(HTTP_STATUS.OK).json({
 			token,
 			user,
 			// password removed on model level
@@ -64,20 +64,5 @@ function generateToken(payload) {
 	const privateKey = process.env.JWT_SECRET;
 	return jwt.sign(payload, privateKey, { expiresIn: '24h' });
 }
-
-// function errorHandler(error, res) {
-// 	if (error.name === 'SequelizeValidationError') {
-// 		const errorMessage = error.errors[0].message;
-// 		return res.status(HTTP_STATUS.BAD_REQUEST).json({
-// 			status: MESSAGE.invalidRequest,
-// 			message: errorMessage,
-// 		});
-// 	}
-// 	console.error(MESSAGE.internalServerError, error);
-// 	return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
-// 		status: MESSAGE.fail,
-// 		message: MESSAGE.internalServerError,
-// 	});
-// }
 
 export { login, register };
