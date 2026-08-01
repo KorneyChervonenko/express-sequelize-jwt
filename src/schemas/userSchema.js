@@ -1,3 +1,5 @@
+// src\schemas\userSchema.js
+
 import { z } from 'zod';
 
 const username = z.string().trim().min(1, 'Username is required');

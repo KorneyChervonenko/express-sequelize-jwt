@@ -1,4 +1,4 @@
-// src\middleware\validateMiddleware.js
+// src\middleware\validateBodyMiddleware.js
 
 import { HTTP_STATUS, MESSAGE } from '../constants';
 

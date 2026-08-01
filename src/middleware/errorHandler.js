@@ -1,3 +1,5 @@
+// src\middleware\errorHandler.js
+
 import { HTTP_STATUS, MESSAGE } from '../constants';
 
 function errorHandler(err, req, res, next) {
