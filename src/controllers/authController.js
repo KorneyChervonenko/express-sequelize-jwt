@@ -3,8 +3,8 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-import { HTTP_STATUS, MESSAGE } from '../constants';
-import User from '../models/User';
+import { HTTP_STATUS, MESSAGE } from '../constants.js';
+import User from '../models/User.js';
 
 async function register(req, res, next) {
 	try {

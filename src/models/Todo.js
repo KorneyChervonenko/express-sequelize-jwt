@@ -1,8 +1,8 @@
 // src\models\Todo.js
 
 import { DataTypes } from 'sequelize';
-import sequelize from '../db';
-import User from './User';
+import sequelize from '../db.js';
+import User from './User.js';
 
 const Todo = sequelize.define('Todo', {
 	task: {

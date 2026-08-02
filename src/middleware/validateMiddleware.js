@@ -1,6 +1,6 @@
 // src\middleware\validateMiddleware.js
 
-import { HTTP_STATUS, MESSAGE } from '../constants';
+import { HTTP_STATUS, MESSAGE } from '../constants.js';
 
 function validate({ schema, source = 'body' }) {
 	return (req, res, next) => {

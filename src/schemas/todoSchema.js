@@ -27,7 +27,11 @@ const patchTodoSchema = z.object({
 });
 
 const todoIdParamSchema = z.object({
-	id: z.string().regex(/^\d+$/, 'ID must be a number').transform(Number).int().positive(),
+	id: z
+		.string()
+		.regex(/^\d+$/, 'ID must be a number')
+		.transform(Number)
+		.pipe(z.number().int().positive()),
 });
 
 export { createTodoSchema, patchTodoSchema, todoIdParamSchema, updateTodoSchema };

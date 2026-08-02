@@ -1,10 +1,10 @@
 // src\routes\authRoutes.js
 
 import express from 'express';
-import { ROUTE } from '../constants';
-import { login, register } from '../controllers/authController';
-import { validate } from '../middleware/validateMiddleware';
-import { loginSchema, registerSchema } from '../schemas/userSchema';
+import { ROUTE } from '../constants.js';
+import { login, register } from '../controllers/authController.js';
+import { validate } from '../middleware/validateMiddleware.js';
+import { loginSchema, registerSchema } from '../schemas/userSchema.js';
 
 const router = express.Router();
 

@@ -1,6 +1,6 @@
 // src\middleware\errorHandler.js
 
-import { HTTP_STATUS, MESSAGE } from '../constants';
+import { HTTP_STATUS, MESSAGE } from '../constants.js';
 
 function errorHandler(err, req, res, next) {
 	if (['SequelizeValidationError', 'SequelizeUniqueConstraintError'].includes(err.name)) {

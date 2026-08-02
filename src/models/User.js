@@ -1,7 +1,7 @@
 // src\models\User.js
 
 import { DataTypes } from 'sequelize';
-import sequelize from '../db';
+import sequelize from '../db.js';
 
 const User = sequelize.define('User', {
 	username: {

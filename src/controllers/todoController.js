@@ -1,7 +1,7 @@
 // src\controllers\todoController.js
 
-import { HTTP_STATUS, MESSAGE } from '../constants';
-import Todo from '../models/Todo';
+import { HTTP_STATUS, MESSAGE } from '../constants.js';
+import Todo from '../models/Todo.js';
 
 async function getAllTodo(req, res, next) {
 	try {

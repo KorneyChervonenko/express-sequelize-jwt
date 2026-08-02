@@ -1,21 +1,21 @@
 // src\routes\todoRoutes.js
 
 import express from 'express';
-import { ROUTE } from '../constants';
+import { ROUTE } from '../constants.js';
 import {
 	createTodo,
 	deleteTodo,
 	getAllTodo,
 	patchTodo,
 	updateTodo,
-} from '../controllers/todoController';
-import { validate } from '../middleware/validateMiddleware';
+} from '../controllers/todoController.js';
+import { validate } from '../middleware/validateMiddleware.js';
 import {
 	createTodoSchema,
 	patchTodoSchema,
 	todoIdParamSchema,
 	updateTodoSchema,
-} from '../schemas/todoSchema';
+} from '../schemas/todoSchema.js';
 
 const router = express.Router();
 
