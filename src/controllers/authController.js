@@ -3,7 +3,8 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 
-import { HTTP_STATUS, MESSAGE } from '../constants.js';
+import { DEFAULT_TASK, HTTP_STATUS, MESSAGE } from '../constants.js';
+import Todo from '../models/Todo.js';
 import User from '../models/User.js';
 
 async function register(req, res, next) {
@@ -24,6 +25,11 @@ async function register(req, res, next) {
 		const newUser = await User.create({
 			username,
 			password: hashedPassword,
+		});
+
+		await Todo.create({
+			userId: newUser.id,
+			task: DEFAULT_TASK,
 		});
 
 		const token = generateToken({ id: newUser.id, username });
