@@ -7,13 +7,15 @@ import { HTTP_STATUS, MESSAGE } from '../constants.js';
 import User from '../models/User.js';
 
 async function register(req, res, next) {
+	console.log('Registration...');
 	try {
 		const { username, password } = req.body;
 		const existingUser = await User.findOne({ where: { username } });
 		if (existingUser) {
+			console.error(`username "${username}" is already taken`);
 			return res.status(HTTP_STATUS.CONFLICT).json({
 				status: MESSAGE.fail,
-				message: `username "${username}" is already taken `,
+				message: `username "${username}" is already taken`,
 			});
 		}
 
@@ -26,6 +28,8 @@ async function register(req, res, next) {
 
 		const token = generateToken({ id: newUser.id, username });
 
+		console.log(`User ${newUser.username} is successfuly registered`);
+
 		return res.status(HTTP_STATUS.CREATED).json({
 			token,
 			user: newUser,
@@ -37,6 +41,8 @@ async function register(req, res, next) {
 }
 
 async function login(req, res, next) {
+	console.log('Logging in...');
+
 	try {
 		const { username, password } = req.body;
 
@@ -50,6 +56,7 @@ async function login(req, res, next) {
 
 		const token = generateToken({ id: user.id, username });
 
+		console.log(`User ${user.username} is successfuly logged in`);
 		return res.status(HTTP_STATUS.OK).json({
 			token,
 			user,
