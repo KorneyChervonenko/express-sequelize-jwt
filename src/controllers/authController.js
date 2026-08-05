@@ -1,9 +1,10 @@
 // src\controllers\authController.js
 
 import bcrypt from 'bcryptjs';
+import { ReasonPhrases, StatusCodes } from 'http-status-codes';
 import jwt from 'jsonwebtoken';
 
-import { DEFAULT_TASK, HTTP_STATUS, MESSAGE } from '../constants.js';
+import { DEFAULT_TASK, MESSAGE } from '../constants.js';
 import Todo from '../models/Todo.js';
 import User from '../models/User.js';
 
@@ -13,10 +14,11 @@ async function register(req, res, next) {
 		const { username, password } = req.body;
 		const existingUser = await User.findOne({ where: { username } });
 		if (existingUser) {
-			console.error(`username "${username}" is already taken`);
-			return res.status(HTTP_STATUS.CONFLICT).json({
-				status: MESSAGE.fail,
-				message: `username "${username}" is already taken`,
+			const errMsg = `username "${username}" is already taken`;
+			console.error(errMsg);
+			return res.status(StatusCodes.CONFLICT).json({
+				status: ReasonPhrases.CONFLICT,
+				message: errMsg,
 			});
 		}
 
@@ -36,7 +38,7 @@ async function register(req, res, next) {
 
 		console.log(`User ${newUser.username} is successfuly registered`);
 
-		return res.status(HTTP_STATUS.CREATED).json({
+		return res.status(StatusCodes.CREATED).json({
 			token,
 			user: newUser,
 			// password removed on model level
@@ -53,17 +55,23 @@ async function login(req, res, next) {
 		const { username, password } = req.body;
 
 		const user = await User.findOne({ where: { username } });
-		if (!user) return res.status(HTTP_STATUS.NOT_FOUND).json({ message: MESSAGE.userNotFound });
+		if (!user) {
+			const errMsg = MESSAGE.userNotFound;
+			console.error(errMsg);
+			return res.status(StatusCodes.NOT_FOUND).json({ message: errMsg });
+		}
 
 		const isPasswordMatch = await bcrypt.compare(password, user.password);
 		if (!isPasswordMatch) {
-			return res.status(HTTP_STATUS.UNAUTHORIZED).json({ message: MESSAGE.invalidCredentials });
+			const errMsg = MESSAGE.invalidCredentials;
+			console.error(errMsg);
+			return res.status(StatusCodes.UNAUTHORIZED).json({ message: errMsg });
 		}
 
 		const token = generateToken({ id: user.id, username });
 
 		console.log(`User ${user.username} is successfuly logged in`);
-		return res.status(HTTP_STATUS.OK).json({
+		return res.status(StatusCodes.OK).json({
 			token,
 			user,
 			// password removed on model level

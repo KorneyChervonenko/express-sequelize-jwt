@@ -1,3 +1,5 @@
+import { StatusCodes } from 'http-status-codes';
+
 function mockResponse200(req, res) {
 	const routePath = req.route?.path;
 	const method = req.method;
@@ -13,7 +15,7 @@ function mockResponse200(req, res) {
 
 	let htmlStr = '<h1>Response</h1>';
 	htmlStr += responseParts.map((part) => `<p>${part}</p>`).join('');
-	return res.status(HTTP_STATUS.OK).send(htmlStr);
+	return res.status(StatusCodes.OK).send(htmlStr);
 }
 
 export { mockResponse200 };

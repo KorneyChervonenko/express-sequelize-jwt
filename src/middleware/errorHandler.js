@@ -1,19 +1,25 @@
 // src\middleware\errorHandler.js
+import { ReasonPhrases, StatusCodes } from 'http-status-codes';
+import { MESSAGE } from '../constants.js';
 
-import { HTTP_STATUS, MESSAGE } from '../constants.js';
-
-function errorHandler(err, req, res, next) {
+function errorHandler(err, _req, res, _next) {
 	if (['SequelizeValidationError', 'SequelizeUniqueConstraintError'].includes(err.name)) {
-		return res.status(HTTP_STATUS.BAD_REQUEST).json({
+		const errMsg = err.errors[0]?.message || ReasonPhrases.BAD_REQUEST;
+		console.error(errMsg);
+		return res.status(StatusCodes.BAD_REQUEST).json({
 			status: MESSAGE.invalidRequest,
-			message: err.errors[0]?.message || 'Validation error',
+			message: errMsg,
 		});
 	}
 
-	console.error(MESSAGE.internalServerError, err);
-	return res.status(HTTP_STATUS.INTERNAL_ERROR).json({
+	const errMsg = `
+		${ReasonPhrases.INTERNAL_SERVER_ERROR}, 
+		${err}
+		`;
+	console.error(errMsg);
+	return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
 		status: MESSAGE.fail,
-		message: MESSAGE.internalServerError,
+		message: errMsg,
 	});
 }
 
