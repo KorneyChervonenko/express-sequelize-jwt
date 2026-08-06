@@ -182,7 +182,8 @@
         // access email and pass values
         const emailVal = email.value
         const passVal = password.value
-
+        console.log(emailVal, passVal);
+        
         // guard clauses... if authenticating, return
         if (
             isLoading ||
@@ -193,6 +194,9 @@
             !emailVal.includes('@')
         ) { return }
 
+
+        console.log('......');
+                
         // reset error and set isAuthenticating to true
         error.style.display = 'none'
         isAuthenticating = true
@@ -201,6 +205,9 @@
         try {
             let data
             if (isRegistration) {
+                const bodyStr = JSON.stringify({ username: emailVal, password: passVal });
+                console.log('Registration', bodyStr);
+
                 // register an account
                 const response = await fetch(apiBase + 'auth/register', {
                     method: 'POST',

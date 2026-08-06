@@ -11,7 +11,7 @@ const loginSchema = z.object({
 });
 
 const registerSchema = z.object({
-	username: username.max(20, 'Username must be at most 20 characters'),
+	username: username.max(30, 'Username must be at most 30 characters'),
 	password: password.min(6, 'Password must be at least 6 characters'),
 });
 

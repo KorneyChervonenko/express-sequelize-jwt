@@ -6,7 +6,7 @@ POST http://localhost:3000/auth/register
 Content-Type: application/json
 
 {
-    "username":"JasonScriptovich",
+    "username":"jason_scriptovich@netscape.net",
     "password":"123456789"
 }
 
@@ -15,7 +15,7 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "username":"JasonScriptovich",
+    "username":"jason_scriptovich@netscape.net",
     "password":"123456789"
 }
 
