@@ -262,7 +262,8 @@
     async function fetchTodos() {
         isLoading = true
         const response = await fetch(apiBase + 'todos', {
-            headers: { 'Authorization': token }
+            // headers: { 'Authorization': token }
+            headers: { 'Authorization': `Bearer ${token}` }
         })
         const todosData = await response.json()
         todos = todosData
@@ -272,13 +273,20 @@
 
     async function updateTodo(index) {
         // set task complete status to true
+        const todoToUpdate = todos.find(val => val.id === index)
+        if (!todoToUpdate) return
+
         await fetch(apiBase + 'todos' + '/' + index, {
             method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': token
+                // 'Authorization': token
+                'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify({ task: todos.find(val => val.id === index).task, completed: 1 })
+            body: JSON.stringify({ 
+                task: todoToUpdate.task, 
+                completed: true 
+            })
         })
         fetchTodos()
     }
@@ -288,7 +296,8 @@
         await fetch(apiBase + 'todos' + '/' + index, {
             method: 'DELETE',
             headers: {
-                'Authorization': token
+                // 'Authorization': token
+                'Authorization': `Bearer ${token}`
             },
         })
         fetchTodos()
@@ -305,7 +314,8 @@
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                'Authorization': token
+                // 'Authorization': token
+                'Authorization': `Bearer ${token}`
             },
             body: JSON.stringify({ task })
         })
