@@ -27,3 +27,30 @@ Content-Type: application/json
     "username":"",
     "password":""
 }
+
+### fetch all todos (protected)
+GET http://localhost:3000/todos
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqYXNvbl9zY3JpcHRvdmljaEBuZXRzY2FwZS5uZXQiLCJpYXQiOjE3ODYwOTQ4MzYsImV4cCI6MTc4NjE4MTIzNn0.b8kDMvRuekyXW-B2vaMkEZA4wz0TsvBWCJvMY0e9-6A
+
+### create new todo (protected)
+POST http://localhost:3000/todos
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqYXNvbl9zY3JpcHRvdmljaEBuZXRzY2FwZS5uZXQiLCJpYXQiOjE3ODYwOTQ4MzYsImV4cCI6MTc4NjE4MTIzNn0.b8kDMvRuekyXW-B2vaMkEZA4wz0TsvBWCJvMY0e9-6A
+Content-Type: application/json
+
+{
+    "task":"You must go to I-don’t-know-where and do I-don’t-know-what"
+}
+
+### update todo (protected)
+PUT http://localhost:3000/todos/1
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqYXNvbl9zY3JpcHRvdmljaEBuZXRzY2FwZS5uZXQiLCJpYXQiOjE3ODYwOTQ4MzYsImV4cCI6MTc4NjE4MTIzNn0.b8kDMvRuekyXW-B2vaMkEZA4wz0TsvBWCJvMY0e9-6A
+Content-Type: application/json
+
+{
+    "task":"Descent into the Mariana Trench",
+    "completed":true
+}
+
+### delete todo (protected)
+DELETE http://localhost:3000/todos/1
+Authorization: bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJqYXNvbl9zY3JpcHRvdmljaEBuZXRzY2FwZS5uZXQiLCJpYXQiOjE3ODYwOTQ4MzYsImV4cCI6MTc4NjE4MTIzNn0.b8kDMvRuekyXW-B2vaMkEZA4wz0TsvBWCJvMY0e9-6A
